@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Report: {{ report.filename }}{% endblock %}
+{% block body %}
+<p><a href="{{ url_for('index') }}">&larr; Check another file</a></p>
+<h1>{{ report.filename }}</h1>
+<div class="verdict {{ report.verdict }}">
+  <strong>{{ labels[report.verdict] }}</strong> &mdash; {{ headline }}
+  <div class="small">
+    {{ report.counts()['fail'] }} fail · {{ report.counts()['needs_review'] }} need review · {{ report.counts()['pass'] }} pass
+    · {{ report.pages_inspected }} of {{ report.page_count }} page(s) inspected
+    · checked against <span class="tag demo">DEMO REQUIREMENTS</span> {{ profile.name }}
+  </div>
+</div>
+<p class="small">Plain-English wording: <strong>{{ ex.source }}</strong>. Measured values and verdicts come from the PDF itself, never from the wording.</p>
+{% for note in ex.notes %}<p class="small warn">{{ note }}</p>{% endfor %}
+
+{% for page_no, findings in pages.items() %}
+<h2>Page {{ page_no }}</h2>
+{% for f in findings %}
+<article class="finding {{ f.status }}">
+  <div class="head"><span class="pill {{ f.status }}">{{ labels[f.status] }}</span> <strong>{{ f.title }}</strong>
+    <span class="small">page {{ f.page }}</span></div>
+  <p class="plain">{{ ex.texts[f.id] }}</p>
+  <dl>
+    <dt>Measured</dt><dd>{{ f.measured }}</dd>
+    <dt>Expected</dt><dd>{{ f.expected }}</dd>
+    <dt>Fix</dt><dd>{{ f.fix }}</dd>
+  </dl>
+  {% if f.detail %}<p class="small">{{ f.detail }}</p>{% endif %}
+</article>
+{% endfor %}
+{% endfor %}
+{% endblock %}

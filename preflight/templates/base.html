@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Print Preflight{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><a href="{{ url_for('index') }}">Print Preflight</a> <span class="tag demo">DEMO</span></header>
+<main>{% block body %}{% endblock %}</main>
+<footer>Demo only. The printer and its requirements are fictional; a pass here is not a promise from any real print shop.</footer>
+</body>
+</html>

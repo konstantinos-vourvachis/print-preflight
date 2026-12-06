@@ -1,0 +1,27 @@
+:root{--pass:#1d7a46;--fail:#b3261e;--review:#9a6700;--bg:#faf8f5;--ink:#241e1a}
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
+header{padding:.8rem 1.2rem;background:#241e1a}header a{color:#fff;font-weight:700;text-decoration:none}
+main{max-width:56rem;margin:0 auto;padding:1rem 1.2rem 3rem}
+footer{max-width:56rem;margin:0 auto;padding:1rem 1.2rem;color:#6b625b;font-size:.85rem}
+.card{background:#fff;border:1px solid #e3ddd5;border-radius:8px;padding:1rem 1.2rem;margin:1rem 0}
+.sample{border-color:#b03a2e;border-width:2px}
+.tag{font-size:.7rem;font-weight:700;letter-spacing:.04em;padding:.1rem .45rem;border-radius:4px;vertical-align:middle}
+.demo{background:#fff3c4;color:#6b4b00;border:1px solid #e6c85a}
+.samples{list-style:none;padding:0}.samples li{padding:.5rem 0;border-top:1px solid #eee}
+.samples span{display:block;color:#5d544d;font-size:.92rem;margin:.2rem 0}
+.button,button{display:inline-block;background:#b03a2e;color:#fff;border:0;border-radius:6px;padding:.5rem .9rem;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.small{font-size:.85rem;color:#5d544d}.warn{color:var(--review)}
+.opt{display:block;margin:.6rem 0;font-size:.9rem}
+.error{background:#fde8e6;border:1px solid var(--fail);padding:.6rem .8rem;border-radius:6px;color:var(--fail)}
+table.req th{text-align:left;padding:.2rem 1rem .2rem 0}
+.verdict{padding:1rem 1.2rem;border-radius:8px;border:2px solid;font-size:1.15rem}
+.verdict.pass{border-color:var(--pass);background:#e8f5ed}.verdict.fail{border-color:var(--fail);background:#fde8e6}
+.verdict.needs_review{border-color:var(--review);background:#fff4d6}
+.finding{background:#fff;border:1px solid #e3ddd5;border-left:6px solid;border-radius:6px;padding:.7rem 1rem;margin:.7rem 0}
+.finding.pass{border-left-color:var(--pass)}.finding.fail{border-left-color:var(--fail)}.finding.needs_review{border-left-color:var(--review)}
+.pill{font-size:.75rem;font-weight:700;color:#fff;padding:.1rem .5rem;border-radius:10px}
+.pill.pass{background:var(--pass)}.pill.fail{background:var(--fail)}.pill.needs_review{background:var(--review)}
+.plain{margin:.5rem 0;font-size:1.02rem}
+dl{display:grid;grid-template-columns:6rem 1fr;gap:.2rem .8rem;margin:.4rem 0;font-size:.92rem}
+dt{font-weight:700;color:#5d544d}dd{margin:0}

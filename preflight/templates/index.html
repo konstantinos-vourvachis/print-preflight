@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Check your flyer PDF before you order prints</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<section class="card sample">
+  <h2>Try a sample</h2>
+  <p>No file handy? Run the checker on one of these. Each is a real PDF made to have known measurements.</p>
+  <ul class="samples">
+  {% for key, (title, blurb) in samples.items() %}
+    <li><a class="button" href="{{ url_for('sample', name=key) }}">{{ title }}</a>
+        <span>{{ blurb }}</span>
+        <a class="small" href="{{ url_for('sample_pdf', name=key) }}">view PDF</a></li>
+  {% endfor %}
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Or upload your own PDF</h2>
+  <form action="{{ url_for('check') }}" method="post" enctype="multipart/form-data">
+    <input type="file" name="pdf" accept="application/pdf,.pdf" required>
+    {% if llm_available %}
+    <label class="opt"><input type="checkbox" name="use_llm" value="1"> Reword findings with AI
+      (sends the finding text, not your PDF, to Anthropic)</label>
+    {% endif %}
+    <button type="submit">Inspect PDF</button>
+  </form>
+  <p class="small">PDFs are inspected in memory and not stored. Max 25 MB.</p>
+</section>
+
+<section class="card">
+  <h2>{{ profile.product }} requirements <span class="tag demo">DEMO REQUIREMENTS</span></h2>
+  <p class="small">{{ profile.name }}. These numbers are made up for this demo.</p>
+  <table class="req">
+    {% for label, value in profile.requirement_rows() %}<tr><th>{{ label }}</th><td>{{ value }}</td></tr>{% endfor %}
+  </table>
+</section>
+{% endblock %}
